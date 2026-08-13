@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zero Trust File Sharing</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="login-container" id="loginPage">
+    <div class="login-box">
+        <h1>🔐 Zero Trust</h1>
+        <h2>Secure File Sharing</h2>
+
+        <input type="text" id="username" placeholder="Enter username">
+        <input type="password" id="password" placeholder="Enter password">
+
+        <button onclick="login()">Login</button>
+
+        <p id="loginMessage"></p>
+
+        <small>Demo login: admin / 1234</small>
+    </div>
+</div>
+
+
+<div class="dashboard" id="dashboard">
+
+    <header>
+        <div>
+            <h1>🔐 Zero Trust File Sharing</h1>
+            <p>Secure Cloud File Management System</p>
+        </div>
+
+        <button class="logout" onclick="logout()">Logout</button>
+    </header>
+
+
+    <section class="security-banner">
+        <h2>🛡️ Zero Trust Security Active</h2>
+        <p>
+            Every user and every file request is verified before access is granted.
+        </p>
+    </section>
+
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>👤 User</h3>
+            <p id="currentUser">Admin</p>
+        </div>
+
+        <div class="card">
+            <h3>📁 Total Files</h3>
+            <p id="fileCount">0</p>
+        </div>
+
+        <div class="card">
+            <h3>🔒 Security</h3>
+            <p>Protected</p>
+        </div>
+
+        <div class="card">
+            <h3>🌐 Access</h3>
+            <p>Verified</p>
+        </div>
+
+    </div>
+
+
+    <section class="upload-section">
+
+        <h2>📤 Upload File</h2>
+
+        <input type="file" id="fileInput">
+
+        <select id="permission">
+            <option value="private">Private</option>
+            <option value="shared">Shared</option>
+        </select>
+
+        <button onclick="uploadFile()">Upload File</button>
+
+        <p id="uploadMessage"></p>
+
+    </section>
+
+
+    <section class="files-section">
+
+        <h2>📂 My Files</h2>
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>File Name</th>
+                    <th>Permission</th>
+                    <th>Owner</th>
+                    <th>Security</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="fileTable">
+            </tbody>
+
+        </table>
+
+    </section>
+
+
+    <section class="activity">
+
+        <h2>📋 Security Activity Log</h2>
+
+        <ul id="activityLog">
+        </ul>
+
+    </section>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
